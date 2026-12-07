@@ -816,6 +816,18 @@ Quedo al pendiente para completar mi pago y confirmar mi lugar.`;
                 />
                 <p className="text-[11px] text-[#888888] mt-2 leading-relaxed">
                   * Citas cada 2 horas: Martes a Sábado de 10:00 a.m. a 8:00 p.m. (última cita 6:00 p.m.). Domingos de 10:00 a.m. a 4:00 p.m. (última cita 2:00 p.m.). Lunes cerrado.
+                  <br />
+                  <span className="text-[#DFBF7E]">
+                    * Para alguna cita en horario y/o día especial, favor de mandar{' '}
+                    <a
+                      href="https://wa.me/525537293887"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline font-semibold hover:text-white"
+                    >
+                      WhatsApp
+                    </a>.
+                  </span>
                 </p>
                 {dayInfo && (
                   <p className="text-xs text-[#C6A15B] mt-2 font-medium">{dayInfo}</p>

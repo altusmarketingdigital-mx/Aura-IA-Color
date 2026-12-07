@@ -98,6 +98,17 @@ export const Footer: React.FC = () => {
               <p className="text-[11px] text-[#888888] pt-2 italic">
                 * Atención personalizada previa reservación en línea o por WhatsApp.
               </p>
+              <p className="text-[11px] text-[#DFBF7E] pt-1">
+                ¿Necesitas una cita en horario y/o día especial?{' '}
+                <a
+                  href="https://wa.me/525537293887"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline hover:text-[#FFFFFF] font-semibold"
+                >
+                  Favor de mandar WhatsApp
+                </a>.
+              </p>
             </div>
           </div>
 

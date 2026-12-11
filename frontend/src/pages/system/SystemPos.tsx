@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import {
   AlertCircle,
   Award,
+  Calendar,
   CheckCircle2,
   Edit,
   ExternalLink,
@@ -29,8 +30,9 @@ import {
   RewardItem,
 } from '../../types/pos';
 import { QrScannerModal } from '../../components/pos/QrScannerModal';
+import { SystemAppointmentsTab } from '../../components/pos/SystemAppointmentsTab';
 
-type SystemTab = 'pos' | 'clientes' | 'catalogo';
+type SystemTab = 'pos' | 'clientes' | 'catalogo' | 'citas';
 
 const generateUuidV4 = (): string => {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
@@ -443,6 +445,19 @@ export const SystemPos: React.FC = () => {
           >
             <Gift className="w-4 h-4" />
             <span>Catálogo y Recompensas</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab('citas')}
+            className={`px-4 py-2.5 text-xs uppercase tracking-wider rounded-sm flex items-center gap-2 transition-all ${
+              activeTab === 'citas'
+                ? 'bg-[#C6A15B] text-[#111111] font-bold'
+                : 'bg-[#161616] text-[#888888] hover:text-[#FFFFFF] border border-[#2B2B2B]'
+            }`}
+          >
+            <Calendar className="w-4 h-4" />
+            <span>Citas</span>
           </button>
         </div>
       </div>
@@ -1108,6 +1123,8 @@ export const SystemPos: React.FC = () => {
               </div>
             </div>
           )}
+
+          {activeTab === 'citas' && <SystemAppointmentsTab />}
         </>
       )}
 

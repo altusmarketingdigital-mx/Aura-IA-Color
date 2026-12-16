@@ -28,7 +28,7 @@ export const WhatsAppFloatingButton: React.FC = () => {
             <div className="flex items-center gap-3">
               <div className="relative">
                 <img
-                  src="/logo.png"
+                  src="/logo.svg"
                   alt="AURA IA COLOR"
                   className="w-10 h-10 rounded-full object-contain bg-[#111111]"
                 />

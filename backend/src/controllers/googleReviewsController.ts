@@ -43,31 +43,47 @@ export const getGoogleReviews = async (_req: Request, res: Response) => {
   }
 
   try {
-    const url = `https://maps.googleapis.com/maps/api/place/details/json?place_id=${encodeURIComponent(
+    const url = `https://places.googleapis.com/v1/places/${encodeURIComponent(
       placeId
-    )}&fields=name,rating,user_ratings_total,reviews&language=es&key=${encodeURIComponent(apiKey)}`;
+    )}?languageCode=es`;
 
-    const response = await fetch(url);
+    const response = await fetch(url, {
+      headers: {
+        'X-Goog-Api-Key': apiKey,
+        'X-Goog-FieldMask': 'id,displayName,rating,userRatingCount,reviews',
+      },
+    });
+
     const data = (await response.json()) as {
-      status?: string;
-      result?: {
+      rating?: number;
+      userRatingCount?: number;
+      reviews?: Array<{
         rating?: number;
-        user_ratings_total?: number;
-        reviews?: GoogleReviewItem[];
-      };
+        relativePublishTimeDescription?: string;
+        text?: { text?: string };
+        authorAttribution?: { displayName?: string; photoUri?: string };
+      }>;
+      error?: { message?: string };
     };
 
-    if (data.status !== 'OK' || !data.result) {
+    if (!response.ok || data.error) {
       return res.status(502).json({
         success: false,
-        error: `Google Places respondió con estado: ${data.status || 'DESCONOCIDO'}`,
+        error: data.error?.message || 'Error al consultar Places API (New).',
       });
     }
 
-    const reviews = Array.isArray(data.result.reviews) ? data.result.reviews : [];
+    const reviews: GoogleReviewItem[] = (Array.isArray(data.reviews) ? data.reviews : []).map((r) => ({
+      author_name: r.authorAttribution?.displayName || 'Cliente de Google',
+      rating: r.rating || 5,
+      relative_time_description: r.relativePublishTimeDescription || 'Reciente',
+      text: r.text?.text || '',
+      profile_photo_url: r.authorAttribution?.photoUri,
+    }));
+
     cache = {
-      rating: data.result.rating ?? null,
-      totalReviews: data.result.user_ratings_total ?? reviews.length,
+      rating: data.rating ?? null,
+      totalReviews: data.userRatingCount ?? reviews.length,
       reviews,
       expiresAt: Date.now() + CACHE_TTL_MS,
     };

@@ -138,16 +138,26 @@ export const Contact: React.FC = () => {
           </div>
 
           {/* Mapa Interactivo */}
-          <div className="h-full min-h-[460px] w-full rounded-sm overflow-hidden border border-[#2D2D2D] shadow-xl">
-            <iframe
-              title="Ubicación AURA IA COLOR en Google Maps"
-              src="https://maps.google.com/maps?q=Obrero+Mundial+122,+Del+Valle+Norte,+Benito+Juarez,+CDMX&t=&z=16&ie=UTF8&iwloc=&output=embed"
-              width="100%"
-              height="100%"
-              style={{ border: 0, minHeight: '460px', filter: 'grayscale(0.7) contrast(1.15)' }}
-              allowFullScreen={false}
-              loading="lazy"
-            />
+          <div className="flex flex-col gap-3 h-full">
+            <div className="flex-1 min-h-[420px] w-full rounded-sm overflow-hidden border border-[#2D2D2D] shadow-xl">
+              <iframe
+                title="Ubicación AURA IA COLOR en Google Maps"
+                src="https://maps.google.com/maps?q=Obrero+Mundial+122,+Del+Valle+Norte,+Benito+Juarez,+CDMX&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                width="100%"
+                height="100%"
+                style={{ border: 0, minHeight: '420px', filter: 'grayscale(0.7) contrast(1.15)' }}
+                allowFullScreen={false}
+                loading="lazy"
+              />
+            </div>
+            <a
+              href="https://share.google/u4CTgG8cc0Rk73hw2"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full py-3 px-4 bg-[#181818] hover:bg-[#C6A15B] text-[#DFBF7E] hover:text-[#111111] border border-[#C6A15B]/40 rounded-sm text-xs font-semibold uppercase tracking-widest text-center transition-all"
+            >
+              Cómo llegar · Ver Ficha Oficial en Google Maps
+            </a>
           </div>
 
         </div>

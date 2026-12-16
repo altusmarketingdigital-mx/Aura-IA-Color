@@ -7,6 +7,11 @@ import { OFFICIAL_SERVICE_CATEGORIES } from '../data/officialServices';
 export const Home: React.FC = () => {
   const [services, setServices] = useState<any[]>([]);
   const [promotions, setPromotions] = useState<any[]>([]);
+  const [googleReviews, setGoogleReviews] = useState<{
+    rating: number | null;
+    totalReviews: number;
+    reviews: any[];
+  }>({ rating: null, totalReviews: 0, reviews: [] });
 
   useEffect(() => {
     const getFallbackFeatured = () => {
@@ -21,10 +26,18 @@ export const Home: React.FC = () => {
 
     const loadHomeData = async () => {
       try {
-        const [servicesRes, promoRes] = await Promise.all([
+        const [servicesRes, promoRes, reviewsRes] = await Promise.all([
           api.get('/services'),
           api.get('/promotions'),
+          api.get('/google-reviews').catch(() => ({ data: null })),
         ]);
+        if (reviewsRes?.data?.success && Array.isArray(reviewsRes.data.reviews) && reviewsRes.data.reviews.length > 0) {
+          setGoogleReviews({
+            rating: reviewsRes.data.rating,
+            totalReviews: reviewsRes.data.totalReviews,
+            reviews: reviewsRes.data.reviews.slice(0, 3),
+          });
+        }
         if (servicesRes.data.success && Array.isArray(servicesRes.data.categories) && servicesRes.data.categories.length > 0) {
           // Extraer servicios destacados
           const allServices: any[] = [];
@@ -308,47 +321,87 @@ export const Home: React.FC = () => {
           <h2 className="text-3xl sm:text-4xl font-serif text-[#FFFFFF] mb-4">
             La experiencia de quienes nos visitan
           </h2>
+          {googleReviews.rating && (
+            <p className="text-xs text-[#DFBF7E] tracking-wider uppercase">
+              ★ {googleReviews.rating} en Google Maps ({googleReviews.totalReviews} reseñas)
+            </p>
+          )}
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="bg-[#171717] border border-[#262626] p-8 rounded-sm">
-            <div className="flex gap-1 text-[#C6A15B] mb-4">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-4 h-4 fill-current" />
-              ))}
-            </div>
-            <p className="text-xs text-[#F5F1E9]/80 leading-relaxed italic mb-6 font-light">
-              "Llevaba años buscando un rubio beige que no se oxidara a naranja a las dos semanas. La formulación con IA dio en el clavo con mi tono de piel. La atención del equipo de coloristas es impecable."
-            </p>
-            <p className="text-xs font-semibold text-[#FFFFFF] uppercase tracking-wider">Mariana R.</p>
-            <p className="text-[10px] text-[#888888]">Balayage & Colorimetría IA</p>
-          </div>
+          {googleReviews.reviews.length > 0 ? (
+            googleReviews.reviews.map((rev, idx) => (
+              <div key={idx} className="bg-[#171717] border border-[#262626] p-8 rounded-sm">
+                <div className="flex gap-1 text-[#C6A15B] mb-4">
+                  {[...Array(Math.max(1, Math.min(5, Math.round(rev.rating || 5))))].map((_, i) => (
+                    <Star key={i} className="w-4 h-4 fill-current" />
+                  ))}
+                </div>
+                <p className="text-xs text-[#F5F1E9]/80 leading-relaxed italic mb-6 font-light line-clamp-5">
+                  "{rev.text}"
+                </p>
+                <p className="text-xs font-semibold text-[#FFFFFF] uppercase tracking-wider">
+                  {rev.author_name}
+                </p>
+                <p className="text-[10px] text-[#888888]">
+                  Google Maps · {rev.relative_time_description}
+                </p>
+              </div>
+            ))
+          ) : (
+            <>
+              <div className="bg-[#171717] border border-[#262626] p-8 rounded-sm">
+                <div className="flex gap-1 text-[#C6A15B] mb-4">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-4 h-4 fill-current" />
+                  ))}
+                </div>
+                <p className="text-xs text-[#F5F1E9]/80 leading-relaxed italic mb-6 font-light">
+                  "Llevaba años buscando un rubio beige que no se oxidara a naranja a las dos semanas. La formulación con IA dio en el clavo con mi tono de piel. La atención del equipo de coloristas es impecable."
+                </p>
+                <p className="text-xs font-semibold text-[#FFFFFF] uppercase tracking-wider">Mariana R.</p>
+                <p className="text-[10px] text-[#888888]">Balayage & Colorimetría IA</p>
+              </div>
 
-          <div className="bg-[#171717] border border-[#262626] p-8 rounded-sm">
-            <div className="flex gap-1 text-[#C6A15B] mb-4">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-4 h-4 fill-current" />
-              ))}
-            </div>
-            <p className="text-xs text-[#F5F1E9]/80 leading-relaxed italic mb-6 font-light">
-              "El ambiente es muy exclusivo y privado en Del Valle Norte. Me explicaron paso a paso por qué mezclaban cada tono y mi cabello quedó súper suave y brillante."
-            </p>
-            <p className="text-xs font-semibold text-[#FFFFFF] uppercase tracking-wider">Sofía M.</p>
-            <p className="text-[10px] text-[#888888]">Babylights y Gloss</p>
-          </div>
+              <div className="bg-[#171717] border border-[#262626] p-8 rounded-sm">
+                <div className="flex gap-1 text-[#C6A15B] mb-4">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-4 h-4 fill-current" />
+                  ))}
+                </div>
+                <p className="text-xs text-[#F5F1E9]/80 leading-relaxed italic mb-6 font-light">
+                  "El ambiente es muy exclusivo y privado en Del Valle Norte. Me explicaron paso a paso por qué mezclaban cada tono y mi cabello quedó súper suave y brillante."
+                </p>
+                <p className="text-xs font-semibold text-[#FFFFFF] uppercase tracking-wider">Sofía M.</p>
+                <p className="text-[10px] text-[#888888]">Babylights y Gloss</p>
+              </div>
 
-          <div className="bg-[#171717] border border-[#262626] p-8 rounded-sm">
-            <div className="flex gap-1 text-[#C6A15B] mb-4">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-4 h-4 fill-current" />
-              ))}
-            </div>
-            <p className="text-xs text-[#F5F1E9]/80 leading-relaxed italic mb-6 font-light">
-              "La facilidad para agendar en línea y continuar directo en WhatsApp te da muchísima tranquilidad. Un servicio verdaderamente profesional y de primer nivel."
-            </p>
-            <p className="text-xs font-semibold text-[#FFFFFF] uppercase tracking-wider">Valentina G.</p>
-            <p className="text-[10px] text-[#888888]">Tinte Global & Asesoría</p>
-          </div>
+              <div className="bg-[#171717] border border-[#262626] p-8 rounded-sm">
+                <div className="flex gap-1 text-[#C6A15B] mb-4">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-4 h-4 fill-current" />
+                  ))}
+                </div>
+                <p className="text-xs text-[#F5F1E9]/80 leading-relaxed italic mb-6 font-light">
+                  "La facilidad para agendar en línea y continuar directo en WhatsApp te da muchísima tranquilidad. Un servicio verdaderamente profesional y de primer nivel."
+                </p>
+                <p className="text-xs font-semibold text-[#FFFFFF] uppercase tracking-wider">Valentina G.</p>
+                <p className="text-[10px] text-[#888888]">Tinte Global & Asesoría</p>
+              </div>
+            </>
+          )}
+        </div>
+
+        <div className="text-center mt-10">
+          <a
+            href="https://share.google/u4CTgG8cc0Rk73hw2"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-[#181818] hover:bg-[#C6A15B] text-[#DFBF7E] hover:text-[#111111] border border-[#C6A15B]/40 rounded-sm text-xs font-semibold uppercase tracking-widest transition-all"
+          >
+            <span>Ver reseñas y calificar en Google Maps</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </a>
         </div>
       </section>
 

@@ -55,6 +55,7 @@ import {
   getPublicLoyaltyCard,
   lookupPublicLoyaltyCard,
 } from '../controllers/posController';
+import { getGoogleReviews } from '../controllers/googleReviewsController';
 import { authenticateToken, requireRole } from '../middleware/auth';
 import { uploadPrivate, uploadPublic } from '../middleware/upload';
 
@@ -94,6 +95,7 @@ router.get('/payments/session/:sessionId', getCheckoutSessionStatus);
 // Tarjeta de Lealtad Digital QR (Pública en tiempo real)
 router.get('/loyalty/lookup', lookupPublicLoyaltyCard);
 router.get('/loyalty/card/:qrToken', getPublicLoyaltyCard);
+router.get('/google-reviews', getGoogleReviews);
 
 // =======================
 // RUTAS ADMINISTRATIVAS PROTEGIDAS

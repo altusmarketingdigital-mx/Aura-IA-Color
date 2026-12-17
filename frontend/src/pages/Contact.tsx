@@ -142,7 +142,7 @@ export const Contact: React.FC = () => {
             <div className="flex-1 min-h-[420px] w-full rounded-sm overflow-hidden border border-[#2D2D2D] shadow-xl">
               <iframe
                 title="Ubicación AURA IA COLOR en Google Maps"
-                src="https://maps.google.com/maps?q=Obrero+Mundial+122,+Del+Valle+Norte,+Benito+Juarez,+CDMX&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                src="https://maps.google.com/maps?q=Obrero+Mundial+122,+Col+Del+Valle+Norte,+Benito+Juarez,+03100+Ciudad+de+Mexico,+CDMX&t=&z=16&ie=UTF8&iwloc=&output=embed"
                 width="100%"
                 height="100%"
                 style={{ border: 0, minHeight: '420px', filter: 'grayscale(0.7) contrast(1.15)' }}

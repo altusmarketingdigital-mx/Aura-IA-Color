@@ -46,7 +46,7 @@ export const AdminLayout: React.FC<{ children: React.ReactNode }> = ({ children 
         <div className="p-6 border-b border-[#262626]">
           <Link to="/" className="flex items-center gap-2.5">
             <img
-              src="/logo.svg"
+              src="/logo-oficial.jpg"
               alt="Logo AURA IA COLOR"
               className="w-9 h-9 rounded-full object-cover border border-[#C6A15B]/60"
             />

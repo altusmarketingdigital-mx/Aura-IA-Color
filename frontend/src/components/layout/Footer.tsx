@@ -12,7 +12,7 @@ export const Footer: React.FC = () => {
           <div>
             <div className="flex items-center gap-3 mb-4">
               <img
-                src="/logo.svg"
+                src="/logo-oficial.jpg"
                 alt="Logo AURA IA COLOR"
                 className="w-10 h-10 rounded-full object-contain shrink-0"
               />

@@ -65,7 +65,7 @@ export const Promotions: React.FC = () => {
                 {/* Chip y Logo de la Tarjeta */}
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <img src="/logo.svg" alt="AURA Logo" className="w-9 h-9 rounded-full object-contain filter drop-shadow-[0_0_8px_rgba(198,161,91,0.5)]" />
+                    <img src="/logo-oficial.jpg" alt="AURA Logo" className="w-9 h-9 rounded-full object-contain filter drop-shadow-[0_0_8px_rgba(198,161,91,0.5)]" />
                     <div>
                       <p className="font-serif text-xs font-bold text-[#FFFFFF] tracking-wider">AURA</p>
                       <p className="text-[8px] text-[#C6A15B] font-mono tracking-widest uppercase">IA COLOR CLUB</p>

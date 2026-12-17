@@ -38,7 +38,7 @@ export const AdminLogin: React.FC = () => {
         
         <div className="text-center mb-8">
           <img
-            src="/logo.svg"
+            src="/logo-oficial.jpg"
             alt="Logo AURA IA COLOR"
             className="w-20 h-20 rounded-full object-cover border border-[#C6A15B]/70 shadow-[0_0_20px_rgba(198,161,91,0.3)] mx-auto mb-4"
           />

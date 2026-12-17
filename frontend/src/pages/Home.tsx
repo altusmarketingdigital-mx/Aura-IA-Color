@@ -81,7 +81,7 @@ export const Home: React.FC = () => {
           <div className="flex justify-center mb-6">
             <div className="relative p-1 rounded-full flex items-center justify-center">
               <img
-                src="/logo.svg"
+                src="/logo-oficial.jpg"
                 alt="AURA IA COLOR Logo Oficial"
                 className="w-36 h-36 sm:w-44 sm:h-44 rounded-full object-contain filter drop-shadow-[0_0_40px_rgba(198,161,91,0.65)] transform hover:scale-105 transition-transform duration-500"
               />

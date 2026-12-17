@@ -436,7 +436,7 @@ export const Home: React.FC = () => {
             <div className="h-80 w-full rounded-sm overflow-hidden border border-[#333333] shadow-lg">
               <iframe
                 title="Google Maps AURA IA COLOR"
-                src="https://maps.google.com/maps?q=Obrero+Mundial+122,+Col+Del+Valle+Norte,+Benito+Juarez,+03100+Ciudad+de+Mexico,+CDMX&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                src="https://maps.google.com/maps?q=Casa+del+Obrero+Mundial+122,+Adolfo+Prieto,+Del+Valle+Norte,+03100+Ciudad+de+Mexico,+CDMX&t=&z=17&ie=UTF8&iwloc=&output=embed"
                 width="100%"
                 height="100%"
                 style={{ border: 0, filter: 'grayscale(0.6) contrast(1.1)' }}

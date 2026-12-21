@@ -102,7 +102,7 @@ export const OFFICIAL_SERVICE_CATEGORIES: OfficialServiceCategory[] = [
         id: 'retoque-de-cana',
         name: 'Retoque de Cana',
         description:
-          'Cobertura de crecimiento desde 2 dedos ($800); cada dedo adicional tiene un costo de $200.',
+          'Cobertura de crecimiento desde 2 dedos ($800); cada dedo adicional tiene un costo de $350.',
         durationMinutes: 90,
         price: 800,
         pricePrefix: 'Desde',

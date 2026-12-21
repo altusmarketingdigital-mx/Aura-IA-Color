@@ -150,7 +150,7 @@ export const Services: React.FC = () => {
                         {Array.isArray(service.lengths) && service.lengths.length > 0 && (
                           <div className="pt-2">
                             <span className="text-[10px] uppercase tracking-widest text-[#C6A15B] font-semibold block mb-1.5">
-                              Largo del cabello <span className="text-[#888888] font-normal">(+$200 MXN incremento por sección)</span>
+                              Largo del cabello <span className="text-[#888888] font-normal">(+$350 MXN incremento por sección)</span>
                             </span>
                             <ul className="flex flex-wrap gap-2">
                               {service.lengths.map((len: string) => (

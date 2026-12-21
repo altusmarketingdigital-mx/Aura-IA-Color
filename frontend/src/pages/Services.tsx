@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Calendar, Clock, Sparkles } from 'lucide-react';
+import { Calendar, Clock, Sparkles, Info, X, CheckCircle2 } from 'lucide-react';
 import api from '../services/api';
 import { OFFICIAL_SERVICE_CATEGORIES } from '../data/officialServices';
 
 export const Services: React.FC = () => {
   const [categories, setCategories] = useState<any[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
+  const [selectedService, setSelectedService] = useState<any | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
 
   useEffect(() => {
@@ -158,13 +159,23 @@ export const Services: React.FC = () => {
                           </span>
                         </div>
 
-                        <Link
-                          to={service.isFallback ? '/reservar' : `/reservar?serviceId=${service.id}`}
-                          className="px-5 py-2.5 bg-[#C6A15B] hover:bg-[#DFBF7E] text-[#111111] font-semibold text-xs uppercase tracking-wider rounded-sm transition-all flex items-center justify-center gap-2 whitespace-nowrap"
-                        >
-                          <Calendar className="w-3.5 h-3.5" />
-                          <span>Solicitar Cita</span>
-                        </Link>
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => setSelectedService({ ...service, categoryName: cat.name })}
+                            className="px-4 py-2.5 bg-[#111111] hover:bg-[#242424] text-[#DFBF7E] border border-[#C6A15B]/40 text-xs uppercase tracking-wider rounded-sm transition-all flex items-center gap-1.5 whitespace-nowrap"
+                          >
+                            <Info className="w-3.5 h-3.5" />
+                            <span>Ver Detalle</span>
+                          </button>
+                          <Link
+                            to={service.isFallback ? '/reservar' : `/reservar?serviceId=${service.id}`}
+                            className="px-5 py-2.5 bg-[#C6A15B] hover:bg-[#DFBF7E] text-[#111111] font-semibold text-xs uppercase tracking-wider rounded-sm transition-all flex items-center justify-center gap-2 whitespace-nowrap"
+                          >
+                            <Calendar className="w-3.5 h-3.5" />
+                            <span>Solicitar Cita</span>
+                          </Link>
+                        </div>
                       </div>
                     </div>
                   ))}
@@ -175,6 +186,102 @@ export const Services: React.FC = () => {
         )}
 
       </div>
+
+      {/* Modal de Detalle del Servicio */}
+      {selectedService && (
+        <div
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={() => setSelectedService(null)}
+        >
+          <div
+            className="bg-[#151515] border border-[#C6A15B]/40 rounded-sm w-full max-w-lg p-6 sm:p-8 space-y-5 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4 border-b border-[#262626] pb-4">
+              <div>
+                <span className="text-[10px] uppercase tracking-[0.2em] text-[#C6A15B] font-semibold block mb-1">
+                  {selectedService.categoryName || 'Servicio AURA'}
+                </span>
+                <h3 className="font-serif text-2xl text-white">{selectedService.name}</h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedService(null)}
+                className="p-1.5 text-[#888888] hover:text-white rounded-sm"
+                aria-label="Cerrar detalle"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <p className="text-sm text-[#CCCCCC] leading-relaxed font-light">
+              {selectedService.description}
+            </p>
+
+            <div className="grid grid-cols-2 gap-3 bg-[#111111] border border-[#262626] p-4 rounded-sm">
+              <div>
+                <span className="text-[10px] uppercase tracking-widest text-[#888888] block">
+                  {selectedService.pricePrefix ? `Precio ${selectedService.pricePrefix}` : 'Precio'}
+                </span>
+                <span className="text-xl font-serif text-[#C6A15B] font-bold">
+                  ${Number(selectedService.price || 0).toLocaleString('es-MX')} MXN
+                </span>
+              </div>
+              <div>
+                <span className="text-[10px] uppercase tracking-widest text-[#888888] block">
+                  Duración estimada
+                </span>
+                <span className="text-sm text-white flex items-center gap-1.5 mt-1">
+                  <Clock className="w-4 h-4 text-[#C6A15B]" />
+                  <span>{selectedService.durationMinutes} minutos</span>
+                </span>
+              </div>
+            </div>
+
+            {Array.isArray(selectedService.lengths) && selectedService.lengths.length > 0 && (
+              <div>
+                <span className="text-[10px] uppercase tracking-widest text-[#C6A15B] font-semibold block mb-2">
+                  Largos disponibles
+                </span>
+                <ul className="flex flex-wrap gap-2">
+                  {selectedService.lengths.map((len: string) => (
+                    <li
+                      key={len}
+                      className="px-3 py-1 bg-[#1B1B1B] border border-[#2D2D2D] rounded-sm text-xs text-[#E5E5E5]"
+                    >
+                      {len}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <div className="bg-[#C6A15B]/10 border border-[#C6A15B]/30 p-3.5 rounded-sm text-xs text-[#E5E5E5] flex items-start gap-2.5">
+              <CheckCircle2 className="w-4 h-4 text-[#C6A15B] shrink-0 mt-0.5" />
+              <span>
+                Incluye diagnóstico capilar personalizado y formulación de precisión con Inteligencia Artificial.
+              </span>
+            </div>
+
+            <div className="flex justify-end gap-3 pt-2">
+              <button
+                type="button"
+                onClick={() => setSelectedService(null)}
+                className="px-4 py-2.5 bg-[#222222] text-[#CCCCCC] text-xs uppercase tracking-wider rounded-sm"
+              >
+                Cerrar
+              </button>
+              <Link
+                to={selectedService.isFallback ? '/reservar' : `/reservar?serviceId=${selectedService.id}`}
+                className="px-5 py-2.5 bg-[#C6A15B] hover:bg-[#DFBF7E] text-[#111111] font-bold text-xs uppercase tracking-wider rounded-sm flex items-center gap-2"
+              >
+                <Calendar className="w-3.5 h-3.5" />
+                <span>Agendar este servicio</span>
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

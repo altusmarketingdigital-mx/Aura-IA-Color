@@ -15,7 +15,25 @@ export const Services: React.FC = () => {
       try {
         const res = await api.get('/services');
         if (res.data.success && Array.isArray(res.data.categories) && res.data.categories.length > 0) {
-          setCategories(res.data.categories);
+          const officialMap = new Map<string, any>();
+          OFFICIAL_SERVICE_CATEGORIES.forEach((oc) => {
+            oc.services.forEach((os) => {
+              officialMap.set(os.name.toLowerCase().trim(), os);
+            });
+          });
+          const enriched = res.data.categories.map((cat: any) => ({
+            ...cat,
+            services: (cat.services || []).map((srv: any) => {
+              const match = officialMap.get(String(srv.name || '').toLowerCase().trim());
+              return {
+                ...srv,
+                description: match?.description || srv.description,
+                lengths: srv.lengths || match?.lengths,
+                pricePrefix: srv.pricePrefix || match?.pricePrefix,
+              };
+            }),
+          }));
+          setCategories(enriched);
         } else {
           setCategories(OFFICIAL_SERVICE_CATEGORIES);
         }

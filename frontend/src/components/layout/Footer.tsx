@@ -21,7 +21,7 @@ export const Footer: React.FC = () => {
                   AURA
                 </span>
                 <span className="text-[10px] tracking-[0.25em] text-[#C6A15B] font-light uppercase mt-1 leading-none">
-                  IA COLOR
+                  IA HAIR COLOR
                 </span>
               </div>
             </div>

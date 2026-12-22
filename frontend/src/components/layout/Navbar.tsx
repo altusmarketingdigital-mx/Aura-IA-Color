@@ -92,7 +92,7 @@ export const Navbar: React.FC = () => {
                 AURA
               </span>
               <span className="text-[10px] sm:text-xs tracking-[0.3em] text-[#C6A15B] font-light uppercase block mt-1 leading-none">
-                IA COLOR
+                IA HAIR COLOR
               </span>
             </div>
           </Link>
@@ -138,7 +138,7 @@ export const Navbar: React.FC = () => {
                 AURA
               </span>
               <span className="text-[10px] uppercase tracking-[0.3em] text-[#C6A15B] font-light mt-1 leading-none">
-                IA COLOR
+                IA HAIR COLOR
               </span>
             </div>
           </div>

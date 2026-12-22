@@ -154,7 +154,7 @@ export const Footer: React.FC = () => {
                   rel="noopener noreferrer"
                   className="hover:text-[#C6A15B] transition-colors"
                 >
-                  Facebook: AURA IA COLOR
+                  Facebook: AURA IA HAIR COLOR
                 </a>
               </li>
             </ul>

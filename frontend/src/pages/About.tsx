@@ -43,6 +43,24 @@ export const About: React.FC = () => {
             </div>
           </div>
 
+          {/* Fotografías Reales del Estudio */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+            <div className="rounded-sm overflow-hidden border border-[#C6A15B]/30 bg-[#141414] shadow-xl group">
+              <img
+                src="/salon-recepcion.jpg"
+                alt="Recepción y Estudio AURA IA HAIR COLOR"
+                className="w-full h-[420px] object-cover group-hover:scale-[1.02] transition-transform duration-700"
+              />
+            </div>
+            <div className="rounded-sm overflow-hidden border border-[#C6A15B]/30 bg-[#141414] shadow-xl group">
+              <img
+                src="/salon-estaciones.jpg"
+                alt="Estaciones de Colorimetría AURA IA HAIR COLOR"
+                className="w-full h-[420px] object-cover group-hover:scale-[1.02] transition-transform duration-700"
+              />
+            </div>
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-start max-w-5xl mx-auto">
             <div className="space-y-4">
               <span className="text-[11px] uppercase tracking-widest text-[#C6A15B] font-semibold block">
